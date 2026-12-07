@@ -11,15 +11,28 @@ export XDG_CACHE_HOME="$HOME/.cache"
 
 export DOTFILES="$HOME/.dotfiles/macos"
 
-# ---- NVM ------------------------------------------------------------------- #
+# ---- ZSH ------------------------------------------------------------------- #
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+autoload -Uz compinit
+compinit -d "$XDG_CACHE_HOME"/zsh/zcompdump-"$ZSH_VERSION"
+export HISTFILE="$XDG_STATE_HOME"/zsh/history
+
+# ---- STARSHIP -------------------------------------------------------------- #
+
+eval "$(starship init zsh)"
+
+# ---- FNM ------------------------------------------------------------------- #
+
+eval "$(fnm env --use-on-cd --shell zsh)"
 
 # ---- ZOXIDE ---------------------------------------------------------------- #
 
 eval "$(zoxide init zsh)"
+
+# ---- DOCKER ---------------------------------------------------------------- #
+fpath=(/Users/marcus/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
 
 # ---- ALIASES --------------------------------------------------------------- #
 
